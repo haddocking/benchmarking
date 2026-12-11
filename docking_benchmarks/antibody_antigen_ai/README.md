@@ -85,7 +85,7 @@ These scenarios read the committed `antibody-antigen-input-deeprank-test.txt`
 
 ```bash
 bash setup.sh                                        # stage the dataset
-../../run.sh docking_benchmarks/antibody_antigen/unbound_true-interface5A.yaml
+../../run.sh docking_benchmarks/antibody_antigen_ai/unbound_true-interface5A.yaml
 # clean deeprank-ab test subset (35 complexes):
-../../run.sh docking_benchmarks/antibody_antigen/unbound_loose-interface10A-deeprank-test.yaml
+../../run.sh docking_benchmarks/antibody_antigen_ai/unbound_loose-interface10A-deeprank-test.yaml
 ```
