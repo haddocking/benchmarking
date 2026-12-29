@@ -25,8 +25,13 @@ def renumber(pdbblock):
             countings[attype] = count
             # Set new atom name based on counts
             new_atname = f"{attype}{count}"
-            # Re-build the line
-            new_ = f"{_[:12]} {new_atname:<3s}{_[16:]}\n"
+            # Place the atom name in its 4-column PDB field (cols 13-16) so the
+            # rest of the record (col 17 onward: resname, chain, coordinates)
+            # stays aligned. A short name keeps the leading space; a 4-character
+            # name fills the field with no leading space (otherwise it would
+            # shift the coordinates one column to the right).
+            field = f" {new_atname:<3s}" if len(new_atname) < 4 else new_atname[:4]
+            new_ = f"{_[:12]}{field}{_[16:]}\n"
             # Hold it
             renumbered += new_
         # Do not keep CONECT records
